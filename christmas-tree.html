@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <title>Christmas Magic</title>
+  <link rel="stylesheet" href="christmas-tree.css">
+  <script src="christmas-tree.js" defer></script>
+</head>
+<body>
+
+  <div id="snow" aria-hidden="true"></div>
+
+  <main class="scene">
+    <div class="tree-wrap" id="tree">
+      <svg viewBox="0 0 320 400"
+           xmlns="http://www.w3.org/2000/svg"
+           aria-label="Decorated Christmas tree">
+        <defs>
+          <linearGradient id="pine" x1="0" y1="0"
+                          x2="1" y2="1">
+            <stop stop-color="#63b67c"/>
+            <stop offset=".4" stop-color="#237b4d"/>
+            <stop offset="1" stop-color="#073d2a"/>
+          </linearGradient>
+
+          <linearGradient id="gold" x1="0" y1="0"
+                          x2="1" y2="1">
+            <stop stop-color="#fff4bb"/>
+            <stop offset=".5" stop-color="#e5b44e"/>
+            <stop offset="1" stop-color="#a36a22"/>
+          </linearGradient>
+
+          <radialGradient id="red">
+            <stop stop-color="#ffb5a9"/>
+            <stop offset=".35" stop-color="#d93646"/>
+            <stop offset="1" stop-color="#710e27"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Snow at the base -->
+        <ellipse cx="160" cy="378" rx="145" ry="13"
+                 fill="#e2efff" opacity=".85"/>
+
+        <!-- Tree trunk -->
+        <rect x="143" y="310" width="34" height="62"
+              rx="5" fill="#79513b"/>
+
+        <!-- Pine branches -->
+        <g fill="url(#pine)" stroke="#246a48"
+           stroke-width="2" stroke-linejoin="round">
+          <path d="M160 160 Q110 245 15 337
+            L46 330 35 347 78 337 69 353
+            115 342 106 356 160 345 210 357
+            202 342 249 354 240 337 285 347
+            274 330 305 337 Q210 245 160 160Z"/>
+          <path d="M160 108 Q115 192 45 270
+            L74 264 65 280 106 271 99 286
+            138 275 160 287 191 275 224 287
+            216 271 255 281 247 264 275 270
+            Q205 192 160 108Z"/>
+          <path d="M160 65 Q125 135 75 205
+            L102 199 94 216 128 207 122 221
+            160 211 194 222 188 207 224 216
+            216 199 245 205 Q195 135 160 65Z"/>
+          <path d="M160 30 Q135 90 105 143
+            L129 137 123 151 160 141 194 152
+            188 137 215 143 Q185 90 160 30Z"/>
+        </g>
+
+        <!-- Golden garlands -->
+        <g fill="none" stroke="url(#gold)"
+           stroke-width="5" stroke-linecap="round">
+          <path d="M120 125 Q160 155 200 132"/>
+          <path d="M92 190 Q160 229 228 196"/>
+          <path d="M62 256 Q155 306 258 263"/>
+          <path d="M34 323 Q160 369 285 323"/>
+        </g>
+
+        <!-- Red ornaments -->
+        <g fill="url(#red)">
+          <circle cx="145" cy="105" r="9"/>
+          <circle cx="183" cy="170" r="12"/>
+          <circle cx="118" cy="234" r="13"/>
+          <circle cx="220" cy="299" r="14"/>
+          <circle cx="75" cy="309" r="11"/>
+        </g>
+
+        <!-- Gold ornaments -->
+        <g fill="url(#gold)">
+          <circle cx="126" cy="165" r="10"/>
+          <circle cx="196" cy="232" r="11"/>
+          <circle cx="149" cy="309" r="13"/>
+        </g>
+
+        <!-- Star -->
+        <path class="star"
+          d="M160 3 L168 24 191 25 173 40
+             179 63 160 49 141 63 147 40
+             129 25 152 24Z"/>
+
+        <!-- Lights added by JavaScript -->
+        <g id="bulbs"></g>
+      </svg>
+    </div>
+
+    <h1>Merry Christmas</h1>
+    <p id="message">Light up the tree to begin.</p>
+
+    <button id="toggle" type="button">
+      Light up the tree ✨
+    </button>
+
+    <p class="song-credit">
+      Merry Christmas, Please Don't Call · Bleachers
+    </p>
+
+    <audio id="song" src="music.mp3" loop preload="none"></audio>
+  </main>
+
+</body>
+</html>
